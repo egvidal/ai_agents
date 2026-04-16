@@ -1,6 +1,7 @@
 ---
 description: "Use when implementing a named modernization milestone through scoped code or document edits and updating the implementation log and changelog without closing the milestone."
-tools: [read, search, edit, execute, agent]
+tools: [read, search, edit, execute]
+agents: []
 user-invocable: true
 argument-hint: "Milestone ID to implement"
 ---

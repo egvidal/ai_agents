@@ -1,6 +1,7 @@
 ---
 description: "Use when turning the solution design document into milestone plans with dependencies, bounded steps, acceptance criteria, and verification-ready implementation slices."
-tools: [read, search, agent]
+tools: [read, search]
+agents: []
 user-invocable: true
 argument-hint: "SDD path and optional scope filter"
 ---

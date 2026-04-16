@@ -1,6 +1,7 @@
 ---
 description: "Use when verifying a modernization milestone against acceptance criteria, required state, ansible-lint, syntax checks, targeted tests, and completion gating rules."
-tools: [read, search, execute, edit, agent]
+tools: [read, search, execute, edit]
+agents: []
 user-invocable: true
 argument-hint: "Milestone ID to verify"
 ---

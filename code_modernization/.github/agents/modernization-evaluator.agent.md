@@ -1,6 +1,7 @@
 ---
 description: "Use when evaluating Ansible modernization needs against local best practices, naming conventions, deprecated patterns, and repository policy documents."
-tools: [read, search, agent]
+tools: [read, search]
+agents: []
 user-invocable: true
 argument-hint: "Scope to evaluate against local policy documents"
 ---

@@ -1,6 +1,7 @@
 ---
 description: "Use when analyzing an Ansible repository to understand its structure, purpose, functionality, inventories, playbooks, roles, modules, plugins, and current architecture."
-tools: [read, search, agent]
+tools: [read, search]
+agents: []
 user-invocable: true
 argument-hint: "Repository path or scope to analyze"
 ---
