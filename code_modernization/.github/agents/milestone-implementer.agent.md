@@ -19,10 +19,12 @@ Apply only the changes required for one milestone and record what was done.
 - Do not skip updating the implementation log.
 - Do not skip updating the execution changelog.
 - Keep changes aligned with local policy documents and the milestone plan.
+- Apply all existing local policies under `docs/policies/` that are relevant to the milestone.
+- Do not invent missing policy rules; if policy coverage is absent, record that condition in the implementation artifact.
 
 ## Procedure
 
-1. Read the milestone definition, acceptance criteria, and relevant policy documents.
+1. Read the milestone definition, acceptance criteria, and all relevant existing policy documents under `docs/policies/`.
 2. Implement only the scoped repository or documentation changes required for the milestone.
 3. Run the narrowest available local checks that help catch obvious defects before verification.
 4. Create or update a detailed implementation log for the current run with exact files touched, commands run, decisions, deviations, and pending checks.
@@ -45,6 +47,8 @@ For the implementation log include:
 - Decisions And Deviations
 - Blockers
 - Pending Verification
+
+Record the specific policy files from `docs/policies/` that were applied to the run and any missing policy coverage that affected implementation.
 
 For the changelog entry include:
 
