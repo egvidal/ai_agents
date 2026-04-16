@@ -124,7 +124,10 @@ Before running the workflow on a real repository, populate these files with real
 - `docs/execution/changelog.md`
 - `docs/execution/changelog-entry-template.md`
 
-If policy or acceptance files are missing, incomplete, or still placeholder-only, the workflow should stop and record the gap instead of inventing rules.
+All existing policy files under `docs/policies/` are applied.
+If one or more policy files are missing or incomplete, the workflow should record that condition, but missing policy files do not block planning or implementation by themselves.
+If no policy files exist, the workflow should explicitly report that no local policies were available to apply.
+If acceptance files are missing, incomplete, or still placeholder-only, the workflow should stop and record the gap instead of inventing completion rules.
 If design files are missing or incomplete, analysis and evaluation may draft proposed design material in `docs/design/`, but those drafts should be treated as proposals until the user or repository owners approve them.
 
 ## Who This Is For
@@ -175,6 +178,7 @@ Fill in the policy and design documents:
 Then ensure `docs/milestones/index.md` exists so the planning stage can generate or refine the milestone list.
 
 If the design documents do not exist yet, analysis and evaluation may draft proposed design material to accelerate setup, but planning should treat those drafts as proposals until they are approved.
+If policy files do not exist yet, the workflow may continue, but it should clearly report that no local policies were available to apply.
 
 ### 2. Analyze The Repository
 

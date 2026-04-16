@@ -32,7 +32,10 @@ Use these locations as the primary inputs:
 - `docs/verification/acceptance-criteria.md`
 - `docs/handover/`
 
-If policy or acceptance documents are missing or incomplete, stop and record the gap in the current artifact instead of inventing policy.
+Apply all existing policy documents under `docs/policies/`.
+If one or more policy documents are missing or incomplete, record that condition in the current artifact, but do not treat the absence of a policy document by itself as a blocker.
+If no policy documents exist, inform the user in the current artifact that no local policies were available to apply.
+If acceptance documents are missing or incomplete, stop and record the gap in the current artifact instead of inventing completion rules.
 If design documents such as the solution design document or migration approach are missing or incomplete, the analysis and evaluation stages may draft proposed design material in `docs/design/`, but those drafts are not authoritative until the user or repository owners approve them.
 
 ## Milestone Rules
@@ -66,7 +69,7 @@ Each stage owns a specific artifact type.
 
 - Analyze writes the repository profile in `docs/intake/`.
 - Evaluate writes the modernization gap analysis in `docs/intake/` or `docs/milestones/` and may draft proposed design material in `docs/design/` when missing.
-- Plan updates milestone definitions in `docs/milestones/` and must treat unapproved design drafts as proposals rather than source of truth.
+- Plan updates milestone definitions in `docs/milestones/`, must apply all existing policies under `docs/policies/`, and must treat unapproved design drafts as proposals rather than source of truth.
 - Implement updates repository files, `docs/execution/` logs, and the execution changelog in `docs/execution/changelog.md`.
 - Verify writes reports in `docs/verification/` and is the only stage allowed to mark `Completed`.
 - Handover writes continuation artifacts in `docs/handover/`.
