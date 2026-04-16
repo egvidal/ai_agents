@@ -63,6 +63,7 @@ This is the single workspace-wide instruction surface for the orchestration. It 
 
 ### Custom Agents
 
+- `.github/agents/modernization-orchestrator.agent.md`
 - `.github/agents/repository-analysis.agent.md`
 - `.github/agents/modernization-evaluator.agent.md`
 - `.github/agents/milestone-planner.agent.md`
@@ -70,10 +71,11 @@ This is the single workspace-wide instruction surface for the orchestration. It 
 - `.github/agents/milestone-verifier.agent.md`
 - `.github/agents/session-handover.agent.md`
 
-These agents separate responsibilities by stage so the workflow remains explicit and auditable.
+The parent orchestrator coordinates the workflow. The stage-specific agents remain narrow leaf specialists so the workflow remains explicit and auditable.
 
 ### Prompts
 
+- `.github/prompts/orchestrate-modernization.prompt.md`
 - `.github/prompts/analyze-repository.prompt.md`
 - `.github/prompts/evaluate-modernization.prompt.md`
 - `.github/prompts/plan-milestones.prompt.md`
@@ -81,7 +83,7 @@ These agents separate responsibilities by stage so the workflow remains explicit
 - `.github/prompts/verify-milestone.prompt.md`
 - `.github/prompts/create-handover.prompt.md`
 
-These are the primary user entrypoints for running the workflow in chat.
+These are the primary user entrypoints for running the workflow in chat. The orchestrator prompt is the preferred entrypoint when you want the workflow to coordinate stage transitions automatically.
 
 ### Skills
 
@@ -103,6 +105,8 @@ These contain reusable procedures for the most repeatable parts of the workflow.
 - `docs/handover/`
 
 These documents are the operating memory of the workflow. The agents are expected to read and update them rather than rely on chat context alone.
+
+Agent-to-agent interactions are also logged as one-line records in `docs/handover/agents_handoff.md`.
 
 The implementation stage also maintains a historical changelog in `docs/execution/changelog.md`.
 That changelog is a lightweight index of implementation sessions, not the full execution record.
@@ -168,7 +172,7 @@ Fill in the policy and design documents:
 - solution design document
 - shared acceptance criteria
 
-Then define the milestone list in `docs/milestones/index.md`.
+Then ensure `docs/milestones/index.md` exists so the planning stage can generate or refine the milestone list.
 
 If the design documents do not exist yet, analysis and evaluation may draft proposed design material to accelerate setup, but planning should treat those drafts as proposals until they are approved.
 
@@ -245,11 +249,19 @@ At the end of the session, generate a handover artifact that records:
 - next action
 - key references
 
+The session should also preserve the agent interaction trail in `docs/handover/agents_handoff.md`.
+
 ## How A New User Should Interact With It
 
 In practice, a new user should not start by asking the AI to "modernize the repo" in one step.
 
-Instead, start with the workflow entrypoints in this order:
+Instead, either start with the orchestration entrypoint or use the stage prompts directly.
+
+Preferred entrypoint:
+
+1. orchestrate modernization
+
+Stage-by-stage entrypoints:
 
 1. analyze repository
 2. evaluate modernization
@@ -268,6 +280,8 @@ This preserves traceability and keeps milestone state aligned with evidence.
 - Implement updates repository files, logs, and the historical changelog in `docs/execution/`
 - Verify writes reports in `docs/verification/`
 - Handover writes continuation artifacts in `docs/handover/`
+
+The parent orchestration agent appends one-line handoff records to `docs/handover/agents_handoff.md`.
 
 This separation matters because it makes downstream review and resumption practical.
 

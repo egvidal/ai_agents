@@ -23,3 +23,7 @@ State the next recommended action clearly.
 ## Key References
 
 List the documents and artifacts needed for the next developer or agent to resume.
+
+## Agent Handoff References
+
+Reference the relevant lines or time window in `docs/handover/agents_handoff.md`.

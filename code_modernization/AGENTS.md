@@ -117,6 +117,16 @@ The handover must state:
 - next recommended action
 - key source documents consulted
 
+In addition, agent-to-agent interactions must be logged in `docs/handover/agents_handoff.md` as simple one-line records.
+
+## Agent Orchestration
+
+The workflow may be coordinated by a dedicated parent orchestration agent.
+That parent agent may invoke stage-specific agents in workflow order.
+Stage-specific agents should be treated as leaf specialists unless explicitly allowed otherwise.
+The handover agent is a leaf agent and does not invoke other agents.
+The parent orchestration agent should append a one-line record to `docs/handover/agents_handoff.md` for each agent handoff.
+
 ## Customization Layout
 
 Use this workspace layout for the orchestration package:
