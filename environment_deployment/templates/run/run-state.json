@@ -1,0 +1,12 @@
+{
+  "run_id": "change-me",
+  "environment_id": "change-me",
+  "state": "requested",
+  "request_ref": "specs/requests/change-me.md",
+  "topology_ref": "specs/topologies/change-me.yaml",
+  "implementations": [],
+  "current_stage": "requested",
+  "last_successful_checkpoint": null,
+  "failure_class": null,
+  "next_action": null
+}

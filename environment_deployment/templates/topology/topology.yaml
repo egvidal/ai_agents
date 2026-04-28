@@ -1,0 +1,11 @@
+environment_id: change-me
+request_ref: specs/requests/change-me.md
+plan_ref: plans/change-me.md
+packaging_decisions:
+  awx: podman
+  pacemaker: host
+components: []
+assumptions: []
+validation:
+  local_checks: []
+  integration_checks: []
