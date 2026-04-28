@@ -48,3 +48,4 @@ Please deliver the result in this order:
 Be concrete and opinionated.
 Do not stay generic.
 When there are multiple valid options, recommend one default and explain why.
+The user will just provide a prompt asking for a specific asset deployment (for instance: "build an AWX instance ready for testing Ansible playbooks which live locally on this laptop"). The agent working on that query will have to populate each required documents with the provided details and ask the user for further clarifications, if required.
