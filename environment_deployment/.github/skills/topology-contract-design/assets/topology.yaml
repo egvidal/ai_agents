@@ -1,0 +1,18 @@
+environment_id: change-me
+purpose: change-me
+components:
+  - name: awx
+    implementation: awx-podman
+    packaging: podman
+    count: 1
+  - name: pacemaker
+    implementation: pacemaker-host
+    packaging: host
+    count: 2
+networks:
+  - name: control
+    cidr: 10.42.0.0/24
+validation:
+  entrypoints:
+    - implementations/awx-podman/checks/
+    - implementations/pacemaker-host/checks/
