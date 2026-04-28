@@ -1,4 +1,4 @@
-Create a complete VS Code/Copilot-style agent orchestration package for environment deployment and test-lab provisioning.
+Create a complete VS Code/Copilot-style agent orchestration for environment deployment and test-lab provisioning.
 
 Scope:
 - The goal is to design agents, prompts, skills, and supporting docs for building disposable or repeatable test environments.
