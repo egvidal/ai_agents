@@ -1,8 +1,24 @@
-si# Solution Design Document
+# Solution Design Document
 
-## Status
+## Approval Status
 
-Set this to `Proposed` until the user or repository owners approve the design as authoritative.
+Set this to one of:
+
+- `Proposed`
+- `Approved`
+- `Conditionally Approved`
+
+## Approved By
+
+Record the user or repository owner who approved the document when applicable.
+
+## Approval Date
+
+Record the approval date when applicable.
+
+## Approval Notes
+
+Record any limits, conditions, or planning-only acceptance details that affect downstream use.
 
 ## Scope
 

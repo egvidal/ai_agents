@@ -1,7 +1,9 @@
+# Preferred machine-readable milestone state source.
 milestones:
   - id: M-001
     title: Example milestone placeholder
     status: Draft
     latest_verification: Not Run
     owner: Unassigned
+    dependency_summary: None recorded
     notes: Replace with planned milestone details.

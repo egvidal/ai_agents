@@ -8,4 +8,6 @@ Format:
 
 `YYYY-MM-DD HH:MM | caller -> callee | scope | reason`
 
+When the handoff depends on a routing decision or state mismatch, include that fact in the reason.
+
 No entries yet.

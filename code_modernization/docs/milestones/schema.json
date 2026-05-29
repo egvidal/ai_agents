@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Milestone Planning Schema",
+  "type": "object",
+  "required": [
+    "Milestone ID",
+    "Goal",
+    "Scope",
+    "Inputs",
+    "Steps",
+    "Files Expected To Change",
+    "Acceptance Criteria",
+    "Dependencies",
+    "Verification Plan",
+    "Rollback Notes",
+    "Conflict Risks",
+    "Sequencing Assumptions",
+    "Parallelization Notes"
+  ],
+  "properties": {
+    "Milestone ID": { "type": "string", "minLength": 1 },
+    "Goal": { "type": "string", "minLength": 1 },
+    "Scope": { "type": "string", "minLength": 1 },
+    "Inputs": { "type": "string", "minLength": 1 },
+    "Steps": { "type": "string", "minLength": 1 },
+    "Files Expected To Change": { "type": "string", "minLength": 1 },
+    "Acceptance Criteria": { "type": "string", "minLength": 1 },
+    "Dependencies": { "type": "string", "minLength": 1 },
+    "Verification Plan": { "type": "string", "minLength": 1 },
+    "Rollback Notes": { "type": "string", "minLength": 1 },
+    "Conflict Risks": { "type": "string", "minLength": 1 },
+    "Sequencing Assumptions": { "type": "string", "minLength": 1 },
+    "Parallelization Notes": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": true
+}

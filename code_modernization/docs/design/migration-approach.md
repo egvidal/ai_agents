@@ -1,8 +1,24 @@
 # Migration Approach
 
-## Status
+## Approval Status
 
-Set this to `Proposed` until the user or repository owners approve the migration approach as authoritative.
+Set this to one of:
+
+- `Proposed`
+- `Approved`
+- `Conditionally Approved`
+
+## Approved By
+
+Record the user or repository owner who approved the document when applicable.
+
+## Approval Date
+
+Record the approval date when applicable.
+
+## Approval Notes
+
+Record any limits, conditions, or planning-only acceptance details that affect downstream use.
 
 ## Strategy
 

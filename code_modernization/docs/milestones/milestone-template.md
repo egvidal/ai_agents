@@ -32,6 +32,18 @@ List the precise conditions that verification must confirm.
 
 List prerequisite milestones or environmental dependencies.
 
+## Conflict Risks
+
+Describe any shared-file, sequencing, or verification-coupling risks with other milestones.
+
+## Sequencing Assumptions
+
+Describe any assumptions about milestone ordering.
+
+## Parallelization Notes
+
+State whether this milestone may safely proceed in parallel with others.
+
 ## Verification Plan
 
 List the checks, evidence, and expected results.

@@ -2,8 +2,9 @@
 
 ## Scope
 
-This workspace defines a repo-local AI agent orchestration for Ansible repository modernization.
-All workflow rules in this file apply to every stage: analysis, evaluation, planning, implementation, verification, and handover.
+This workspace defines a repo-local AI agent orchestration for Ansible repository modernization and targeted infrastructure delivery.
+The lifecycle rules in this file govern modernization workflow requests across analysis, evaluation, planning, implementation, verification, and handover.
+Some agents in this workspace are routing or delivery agents rather than lifecycle stage agents.
 
 ## Workflow
 
@@ -20,6 +21,10 @@ Do not skip stages.
 Do not mark a milestone complete after implementation alone.
 Verification is the only stage that can move a milestone to `Completed`.
 
+Before any stage-specific work begins, determine the current state and next safe stage from repository artifacts.
+
+Requests that are purely operational infrastructure-delivery tasks are not automatically milestone-scoped unless the user or repository owners explicitly place them inside the modernization workflow.
+
 ## Source Of Truth
 
 Local repository documents are authoritative.
@@ -31,6 +36,15 @@ Use these locations as the primary inputs:
 - `docs/milestones/index.md`
 - `docs/verification/acceptance-criteria.md`
 - `docs/handover/`
+
+For workflow-state discovery, prefer these sources in order:
+
+1. `docs/milestones/status.yaml`
+2. `docs/milestones/index.md`
+3. latest milestone-specific verification artifact
+4. latest relevant handover artifact
+
+If these sources disagree, record the mismatch in the current artifact and treat `docs/milestones/status.yaml` as the preferred machine-readable source until the inconsistency is resolved.
 
 Apply all existing policy documents under `docs/policies/`.
 If one or more policy documents are missing or incomplete, record that condition in the current artifact, but do not treat the absence of a policy document by itself as a blocker.
@@ -56,6 +70,8 @@ The standard state transitions are:
 2. Implementation sets `In Progress`.
 3. Verification sets `Completed` or `Failed Verification`.
 4. Replanning may move `Failed Verification` back to `Ready`.
+
+The next safe stage must be derived from the current milestone state and the latest supporting artifacts rather than inferred from user phrasing alone.
 
 A milestone is complete only when all of the following exist and agree:
 
@@ -101,11 +117,39 @@ For Ansible repositories, prefer relevant checks such as:
 
 If a narrower executable check exists, run it before broader inspection.
 
+Use `docs/execution/error-routing.md` to classify failed verification and `docs/execution/retry-policy.md` to determine whether another implementation or verification attempt is allowed.
+
+## State Discovery
+
+Every orchestration or resume request must begin with explicit state discovery.
+
+The minimum state-discovery check is:
+
+1. read `docs/milestones/status.yaml`
+2. reconcile it against `docs/milestones/index.md`
+3. inspect the latest relevant verification artifact
+4. inspect the latest relevant handover artifact
+5. report the active milestone, current state, blockers, and next safe stage
+
+If required upstream artifacts are missing, stop at that point and record the gap instead of continuing to a later stage.
+
 ## Failure Routing
 
 If verification fails because the implementation is locally incorrect, return to implementation for the same milestone.
 If verification fails because the target design, assumptions, or acceptance criteria are wrong, return to evaluation or planning before more edits.
 Record the failure and the next action in the verification artifact and the next handover artifact.
+
+Classify failed verification explicitly as one of the following before routing it:
+
+- local implementation defect
+- planning defect
+- evaluation or design defect
+- missing acceptance input
+- environment or tool failure
+
+If the failure is caused by environment or tool availability rather than milestone content, the milestone may move to `Blocked` instead of `Failed Verification`.
+
+Retry behavior must follow `docs/execution/retry-policy.md`.
 
 ## Handover
 
@@ -118,17 +162,36 @@ The handover must state:
 - verification status
 - open risks or blockers
 - next recommended action
+- next safe stage
 - key source documents consulted
 
 In addition, agent-to-agent interactions must be logged in `docs/handover/agents_handoff.md` as simple one-line records.
 
 ## Agent Orchestration
 
-The workflow may be coordinated by a dedicated parent orchestration agent.
+This package uses a two-layer coordination model for modernization work:
+
+1. a front-door routing layer that determines who should own the request
+2. a modernization workflow-orchestration layer that coordinates lifecycle stages in order
+
+`automation-task-router` is the front-door routing agent.
+It may route directly to a narrow specialist such as status, history, verification, handover, or infrastructure delivery.
+It may also delegate to `modernization-orchestrator` when the request is truly a multi-stage modernization workflow request.
+
+`modernization-orchestrator` is the parent orchestration agent for the modernization lifecycle.
 That parent agent may invoke stage-specific agents in workflow order.
 Stage-specific agents should be treated as leaf specialists unless explicitly allowed otherwise.
 The handover agent is a leaf agent and does not invoke other agents.
 The parent orchestration agent should append a one-line record to `docs/handover/agents_handoff.md` for each agent handoff.
+
+Infrastructure-delivery requests may be handled directly by delivery specialists such as `infra-builder` when the task is operational rather than lifecycle-scoped.
+Do not force infrastructure-delivery work through the modernization lifecycle unless the governing repository artifacts explicitly require that treatment.
+
+## Concurrency
+
+Assume serial milestone execution unless the repository owners explicitly approve parallel work.
+
+When multiple milestones could touch the same files or artifacts, planning must record the conflict risk before any milestone is moved to `Ready`.
 
 ## Customization Layout
 

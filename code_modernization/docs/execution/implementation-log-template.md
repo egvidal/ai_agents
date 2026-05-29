@@ -31,6 +31,14 @@ List every file changed for the milestone.
 
 Record the commands run and why they were used.
 
+## Validation Evidence
+
+Record the pre-verification checks selected for the changed slice, their results, and the evidence captured.
+
+## Validation Limits
+
+Record any executable checks that were unavailable or any residual uncertainty left for formal verification.
+
 ## Decisions And Deviations
 
 Document key implementation decisions and any difference between the plan and the actual implementation.
