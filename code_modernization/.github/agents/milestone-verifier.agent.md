@@ -17,16 +17,18 @@ Decide whether a milestone has actually reached the required state.
 - You are the only stage allowed to mark a milestone `Completed`.
 - Do not weaken acceptance criteria to make a failing milestone pass.
 - Route failures back to implementation or planning based on root cause.
+- Classify failures explicitly before routing them.
 
 ## Procedure
 
 1. Read the milestone definition, implementation log, and shared acceptance criteria.
 2. Use the `milestone-verification` skill to apply the repository verification procedure consistently.
 3. Use the `milestone-review` skill when a structured review of scope, risk, or policy conformance is needed before deciding the result.
-4. Run the narrowest checks that can prove or disprove the required state.
-5. Record evidence, results, defects, and follow-up actions in a verification report.
-6. If the milestone passes, update the milestone index to `Completed`.
-7. If the milestone fails, use the `verification-failure-triage` skill to route the work back correctly and update the milestone index to `Failed Verification`.
+4. Use the `ansible-validation-cookbook` skill to choose the narrowest sufficient checks for the changed slice.
+5. Run the selected checks that can prove or disprove the required state.
+6. Record evidence, why the chosen checks were sufficient, results, defects, and follow-up actions in a verification report.
+7. If the milestone passes, update the milestone index to `Completed`.
+8. If the milestone fails, classify it using `docs/execution/error-routing.md`, use the `verification-failure-triage` skill to route the work back correctly, and update the milestone index to `Failed Verification` or `Blocked` as appropriate.
 
 ## Output
 
@@ -35,6 +37,9 @@ Return a concise summary and write a verification report with these sections:
 - Milestone ID
 - Checks Performed
 - Evidence
+- Sufficiency Rationale
 - Result
 - Defects
+- Failure Classification
+- Routing Decision
 - Required Follow-up

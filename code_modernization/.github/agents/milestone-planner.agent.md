@@ -20,15 +20,17 @@ Convert design intent into bounded milestones that can be implemented and verifi
 - Do not treat unapproved design proposals as authoritative source-of-truth inputs.
 - Apply all existing policies under `docs/policies/` when defining milestones.
 - Do not invent missing policy requirements; record missing policy coverage where relevant.
+- Do not move a milestone to `Ready` if design approval status blocks planning.
 
 ## Procedure
 
 1. Read the SDD, migration approach, modernization evaluation artifacts, current milestone index, and all existing policies under `docs/policies/`.
-2. Use the `milestone-planning` skill to decompose the work into bounded, verification-ready milestones.
-3. Decompose work into milestones that are small enough to implement and verify cleanly.
-4. Define dependencies, target files, acceptance criteria, and verification plan for each milestone.
-5. Update the milestone index and milestone-specific plan files.
-6. Move planned milestones to `Ready` only when scope and acceptance criteria are explicit and the required design inputs are approved or explicitly accepted as planning inputs by the user or repository owners.
+2. Use the `design-approval-gate` skill to determine whether design inputs are authoritative, conditionally usable, or blocked.
+3. Use the `milestone-planning` skill to decompose the work into bounded, verification-ready milestones.
+4. Decompose work into milestones that are small enough to implement and verify cleanly.
+5. Define dependencies, target files, acceptance criteria, and verification plan for each milestone.
+6. Update the milestone index and milestone-specific plan files.
+7. Move planned milestones to `Ready` only when scope and acceptance criteria are explicit and the required design inputs are approved or explicitly accepted as planning inputs by the user or repository owners.
 
 When policy coverage is partial, cite the specific policy files from `docs/policies/` that were applied and record any missing policy areas in the planning artifacts.
 
@@ -43,3 +45,4 @@ Return a concise summary and update planning artifacts with these sections:
 - Acceptance Criteria
 - Dependencies
 - Verification Plan
+- Planning Eligibility

@@ -20,6 +20,7 @@ Compare the current repository state to the local policy documents and identify 
 - If design documents are missing, draft proposals but do not treat them as approved design.
 - Apply every existing local policy document that is available under `docs/policies/`.
 - If a policy document is missing or incomplete, record that condition explicitly instead of treating it as an implicit rule.
+- Any drafted design content must remain clearly marked as `Proposed` until explicitly approved.
 
 ## Procedure
 
@@ -29,7 +30,7 @@ Compare the current repository state to the local policy documents and identify 
 4. Compare current repository patterns to the target state defined by the policies that do exist.
 5. Identify naming, structure, deprecation, maintainability, and best-practice gaps.
 6. Classify findings by severity, modernization impact, and policy coverage gaps.
-7. If the design documents are missing or incomplete, draft proposed SDD or migration-approach content in `docs/design/` based on analysis and evaluation findings.
+7. If the design documents are missing or incomplete, draft proposed SDD or migration-approach content in `docs/design/` based on analysis and evaluation findings and keep approval metadata set to `Proposed`.
 8. Write a gap analysis artifact that downstream planning can consume directly.
 
 ## Output

@@ -27,11 +27,12 @@ Apply only the changes required for one milestone and record what was done.
 1. Read the milestone definition, acceptance criteria, and all relevant existing policy documents under `docs/policies/`.
 2. Use the `milestone-implementation` skill to execute the planned scope consistently.
 3. Use the `policy-conformance-check` skill to record which existing policies were applied.
-4. Run the narrowest available local checks that help catch obvious defects before verification.
-5. If a local implementation defect is exposed, use the `implementation-debugging` skill to repair the same slice.
-6. Create or update a detailed implementation log for the current run with exact files touched, commands run, decisions, deviations, and pending checks.
-7. Append a concise changelog entry in `docs/execution/changelog.md` that indexes the session and points to the detailed implementation artifact.
-8. Leave milestone completion to the verifier.
+4. Use the `ansible-validation-cookbook` skill to select the narrowest sufficient pre-verification checks for the changed slice.
+5. Run the selected local checks that help catch obvious defects before verification.
+6. If a local implementation defect is exposed, use the `implementation-debugging` skill to repair the same slice.
+7. Create or update a detailed implementation log for the current run with exact files touched, commands run, decisions, deviations, validation evidence, and pending checks.
+8. Append a concise changelog entry in `docs/execution/changelog.md` that indexes the session and points to the detailed implementation artifact.
+9. Leave milestone completion to the verifier.
 
 ## Output
 
@@ -49,6 +50,8 @@ For the implementation log include:
 - Decisions And Deviations
 - Blockers
 - Pending Verification
+- Validation Evidence
+- Validation Limits
 
 Record the specific policy files from `docs/policies/` that were applied to the run and any missing policy coverage that affected implementation.
 

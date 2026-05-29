@@ -17,20 +17,24 @@ description: 'Triage a failed milestone verification and route it correctly. Use
 - milestone definition
 - implementation log
 - shared acceptance criteria
+- `docs/execution/error-routing.md`
+- `docs/execution/retry-policy.md`
 
 ## Procedure
 
 1. Read the failure evidence and classify the defect source.
-2. Decide whether the failure is caused by local implementation, planning gaps, evaluation/design flaws, or missing acceptance inputs.
-3. Route local implementation defects back to implementation.
-4. Route target-state or milestone-definition defects back to planning or evaluation.
-5. Route missing completion criteria back to acceptance-document clarification.
-6. Record the routing decision and the reason clearly in the verification artifact and handover.
+2. Use `docs/execution/error-routing.md` to determine the correct return stage or blocked state.
+3. Check `docs/execution/retry-policy.md` to determine whether another attempt is allowed or whether manual review is required.
+4. Route local implementation defects back to implementation.
+5. Route target-state or milestone-definition defects back to planning or evaluation.
+6. Route missing completion criteria back to acceptance-document clarification.
+7. Record the routing decision and the reason clearly in the verification artifact and handover.
 
 ## Required Output Sections
 
 - Failure Summary
 - Classification
 - Routing Decision
+- Retry Status
 - Reason
 - Required Next Action

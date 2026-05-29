@@ -25,7 +25,7 @@ Produce a continuation-ready summary for the next developer or agent.
 2. Use the `session-handover` skill to keep the handover format consistent and continuation-ready.
 3. Read the latest `docs/handover/agents_handoff.md` entries relevant to the active scope.
 4. Summarize what changed in the current session.
-5. Record the latest verification state, open risks, blockers, and the next recommended action.
+5. Record the latest verification state, any routing decision, open risks, blockers, retry status, and the next recommended action.
 6. Link the next developer or agent to the relevant source documents.
 7. Update the session handover artifact.
 
@@ -37,5 +37,6 @@ Return a concise summary and write a handover artifact with these sections:
 - Completed Since Last Handover
 - Verification Status
 - Open Risks
+- Retry Status
 - Next Action
 - Key References

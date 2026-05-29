@@ -20,14 +20,16 @@ description: 'Check a scope against all existing local policy files under docs/p
 
 1. Discover all existing policy files under `docs/policies/`.
 2. Determine which of those policies apply to the current scope.
-3. Compare the current or planned state to the applicable policies.
-4. Record both policy conformance findings and missing policy coverage.
-5. If no policy files exist, explicitly state that no local policies were available to apply.
+3. Check whether approved or pending policy exceptions exist in `docs/policies/policy-exceptions.md` for the current scope.
+4. Compare the current or planned state to the applicable policies.
+5. Record both policy conformance findings, relevant exceptions, and missing policy coverage.
+6. If no policy files exist, explicitly state that no local policies were available to apply.
 
 ## Required Output Sections
 
 - Scope Reviewed
 - Policy Files Applied
 - Conformance Findings
+- Policy Exceptions
 - Missing Policy Coverage
 - Recommended Follow-up

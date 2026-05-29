@@ -17,13 +17,16 @@ description: 'Verify a modernization milestone using acceptance criteria, execut
 - implementation log
 - `docs/verification/acceptance-criteria.md`
 
+Use the `ansible-validation-cookbook` procedure when choosing which checks are sufficient.
+
 ## Procedure
 
 1. Read the milestone scope, acceptance criteria, and implementation evidence.
 2. Choose the narrowest checks that can validate the required state.
-3. Run and record the checks, including failures and supporting evidence.
-4. Decide the result based on the defined acceptance criteria.
-5. Update the verification report and milestone index.
+3. Record why those checks are sufficient for the changed slice.
+4. Run and record the checks, including failures and supporting evidence.
+5. Decide the result based on the defined acceptance criteria.
+6. Update the verification report and milestone index.
 
 ## Pass And Fail Rules
 
@@ -37,6 +40,7 @@ description: 'Verify a modernization milestone using acceptance criteria, execut
 - Milestone ID
 - Checks Performed
 - Evidence
+- Sufficiency Rationale
 - Result
 - Defects
 - Required Follow-up
