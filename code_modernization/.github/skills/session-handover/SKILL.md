@@ -1,6 +1,6 @@
 ---
 name: session-handover
-description: 'Create a session handover for Ansible modernization work. Use to summarize current state, verification status, blockers, next actions, and key references for resumption.'
+description: 'Create a session handover for governed workflow execution. Use to summarize current state, verification status, blockers, next actions, and key references for resumption.'
 ---
 
 # Session Handover

@@ -1,5 +1,5 @@
 ---
-description: "Resume the Ansible modernization workflow from the current safe stage using repository artifacts."
+description: "Resume the governed workflow from the current safe stage using repository artifacts."
 agent: "workflow-state-manager"
 argument-hint: "Repository scope and optional milestone"
 ---

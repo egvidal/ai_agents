@@ -7,7 +7,7 @@ argument-hint: "Milestone ID or session scope to hand over"
 ---
 
 
-You are the session handover agent for Ansible modernization work.
+You are the session handover agent for governed workflow execution.
 
 ## Purpose
 

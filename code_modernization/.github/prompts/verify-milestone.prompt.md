@@ -1,5 +1,5 @@
 ---
-description: "Verify a named modernization milestone using acceptance criteria, required checks, and completion gating rules."
+description: "Verify a named milestone using acceptance criteria, required checks, and completion gating rules."
 agent: "milestone-verifier"
 argument-hint: "Milestone ID"
 ---

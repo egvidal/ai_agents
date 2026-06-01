@@ -1,6 +1,6 @@
 ---
 name: milestone-verification
-description: 'Verify a modernization milestone using acceptance criteria, execution evidence, and repo-appropriate checks. Use to decide pass or fail and gate completion.'
+description: 'Verify a milestone using acceptance criteria, execution evidence, and repo-appropriate checks. Use to decide pass or fail and gate completion.'
 ---
 
 # Milestone Verification
@@ -15,18 +15,20 @@ description: 'Verify a modernization milestone using acceptance criteria, execut
 
 - milestone definition
 - implementation log
+- governing primary-language decision artifacts
 - `docs/verification/acceptance-criteria.md`
 
-Use the `ansible-validation-cookbook` procedure when choosing which checks are sufficient.
+Use the `validation-cookbook` procedure when choosing which checks are sufficient.
 
 ## Procedure
 
-1. Read the milestone scope, acceptance criteria, and implementation evidence.
-2. Choose the narrowest checks that can validate the required state.
-3. Record why those checks are sufficient for the changed slice.
-4. Run and record the checks, including failures and supporting evidence.
-5. Decide the result based on the defined acceptance criteria.
-6. Update the verification report and milestone index.
+1. Read the milestone scope, acceptance criteria, implementation evidence, and the approved primary-language decision.
+2. Confirm that created or modified code stays within the primary coding language decision or an approved exception.
+3. Choose the narrowest checks that can validate the required state.
+4. Record why those checks are sufficient for the changed slice.
+5. Run and record the checks, including failures and supporting evidence.
+6. Decide the result based on the defined acceptance criteria.
+7. Update the verification report and milestone index.
 
 ## Pass And Fail Rules
 
@@ -40,6 +42,7 @@ Use the `ansible-validation-cookbook` procedure when choosing which checks are s
 - Milestone ID
 - Checks Performed
 - Evidence
+- Language Compliance Review
 - Sufficiency Rationale
 - Result
 - Defects

@@ -1,5 +1,5 @@
 ---
-description: "Create a session handover log so another developer or agent can continue the Ansible modernization workflow."
+description: "Create a session handover log so another developer or agent can continue the governed workflow."
 agent: "session-handover"
 argument-hint: "Milestone ID or session scope"
 ---

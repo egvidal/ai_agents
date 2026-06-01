@@ -1,10 +1,10 @@
 ---
-description: "Coordinate the full Ansible modernization workflow across analysis, evaluation, planning, implementation, verification, and handover."
+description: "Coordinate the full governed workflow across analysis, evaluation, planning, implementation, verification, and handover."
 agent: "modernization-orchestrator"
 argument-hint: "Repository scope, objective, and optional milestone target"
 ---
 
-Coordinate the requested modernization workflow using the stage-specific agents.
+Coordinate the requested workflow using the stage-specific agents.
 
 Required outcomes:
 

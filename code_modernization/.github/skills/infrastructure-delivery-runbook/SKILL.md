@@ -24,7 +24,7 @@ description: 'Plan, deploy, and validate infrastructure delivery requests such a
 1. Capture the requested end state and identify missing critical facts.
 2. Inspect the repository for reusable automation content before creating new delivery logic.
 3. Choose the narrowest safe delivery path:
-   - existing playbooks or roles
+   - existing automation assets or deployment modules
    - container tooling such as Podman
    - operating system provisioning commands
    - service-specific configuration steps

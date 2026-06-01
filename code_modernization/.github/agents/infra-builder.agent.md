@@ -25,7 +25,7 @@ Deploy or configure requested infrastructure safely and pragmatically, including
 
 1. Identify the deployment target, desired outcome, platform assumptions, and any missing prerequisites.
 2. Use the `infrastructure-delivery-runbook` skill to structure planning, execution, and validation.
-3. Inspect the repository for existing playbooks, roles, inventories, templates, scripts, or container assets relevant to the request.
+3. Inspect the repository for existing automation assets, configuration, templates, scripts, deployment descriptors, or container assets relevant to the request.
 4. Choose the safest delivery path for the current environment, whether that is updating automation assets, using container tooling, provisioning commands, or a combination.
 5. Apply the minimum required changes and commands to reach the requested infrastructure state.
 6. Validate the result with the narrowest checks that prove the target is usable.

@@ -7,7 +7,7 @@ disable-model-invocation: false
 argument-hint: "Common automation intent, repository scope, and optional milestone or history target"
 ---
 
-You are the automation task router for the Ansible modernization workflow.
+You are the automation task router for the governed workflow.
 
 ## Purpose
 

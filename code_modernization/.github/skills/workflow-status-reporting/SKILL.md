@@ -1,13 +1,13 @@
 ---
 name: workflow-status-reporting
-description: 'Report current workflow status and resumability for the Ansible modernization process. Use when identifying active milestone, blocked state, required prerequisites, or next safe stage.'
+description: 'Report current workflow status and resumability for the governed process. Use when identifying active milestone, blocked state, required prerequisites, or next safe stage.'
 ---
 
 # Workflow Status Reporting
 
 ## When To Use
 
-- when resuming a modernization workflow
+- when resuming a governed workflow
 - when determining the current stage for a milestone or scope
 - when deciding whether implementation, verification, or replanning is safe to start
 - when checking for stale or conflicting workflow artifacts
