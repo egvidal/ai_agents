@@ -1,8 +1,8 @@
-# Ansible Modernization Agent Orchestration
+# Spec-Driven Agent Orchestration Template
 
-This repository is a repo-local VS Code agent package for structured Ansible modernization work and targeted infrastructure delivery. It gives you a controlled workflow, specialized agents, reusable skills, and prompt entrypoints so you can use AI assistance without losing process discipline.
+This repository is a repo-local VS Code agent package for structured spec-driven project delivery and targeted infrastructure delivery. It gives you a controlled workflow, specialized agents, reusable skills, and prompt entrypoints so you can use AI assistance without losing process discipline.
 
-It is not an Ansible application by itself. It is the orchestration layer you place into, or adapt for, an Ansible repository.
+It is not an application by itself. It is the orchestration layer you place into, or adapt for, a target repository.
 
 ## What You Have Here
 
@@ -24,7 +24,7 @@ Those rules are defined in [AGENTS.md](/AGENTS.md). The repository also includes
 
 ## Core Operating Model
 
-This package assumes that modernization work is controlled by repository-local documents, not by chat memory.
+This package assumes that governed workflow execution is controlled by repository-local documents, not by chat memory.
 
 The important operating rules are:
 
@@ -32,7 +32,13 @@ The important operating rules are:
 - verification is the only stage allowed to mark a milestone complete
 - the current workflow state must be discovered from repository artifacts before work resumes
 - design inputs can be proposed, conditionally approved, or approved
+- a primary coding language must be explicitly decided before any code is created or modified
+- agents may create new code only in the recorded primary coding language for the active scope
+- if a chosen language is unsuitable, the workflow must warn, recommend a better-fit language, and stop for approval rather than silently switch
+- implementation is allowed only from implementation-eligible milestones with authoritative design inputs and explicit acceptance criteria
 - failure routing and retry behavior must be explicit
+
+The default place to record the primary coding language is the solution design document plus any milestone-specific refinement. Policy documents under `docs/policies/` may further narrow or constrain that choice.
 
 If you want the detailed rule set, read [AGENTS.md](/AGENTS.md) first.
 
@@ -44,7 +50,7 @@ These agents are available in the workspace now.
 
 - `automation-task-router`: Use this as the generic front door when you are not sure which prompt or specialist should own the request. It routes common intents such as resume, status, planning, verification, handover, history lookup, infrastructure delivery, and full modernization coordination.
 - `workflow-state-manager`: Use this when you want the current workflow state, active milestone, blockers, resumability, or the next safe stage.
-- `modernization-orchestrator`: Use this when you already know the request is a modernization-workflow request and you want the full lifecycle coordinated across multiple stages in the correct order.
+- `modernization-orchestrator`: Use this when you already know the request is a multi-stage workflow request and you want the full lifecycle coordinated across multiple stages in the correct order.
 - `github-history-investigator`: Use this when you need repository-history evidence such as branch divergence, commit history, or when a file or symbol changed.
 
 ### Delivery Specialists
@@ -54,7 +60,7 @@ These agents are available in the workspace now.
 ### Stage Specialists
 
 - `repository-analysis`: Use this for repository intake and architectural understanding.
-- `modernization-evaluator`: Use this to compare the current repository state against local policies and identify modernization gaps.
+- `modernization-evaluator`: Use this to compare the current repository state against local policies and identify delivery gaps.
 - `milestone-planner`: Use this to turn design and evaluation inputs into bounded milestones.
 - `milestone-implementer`: Use this to carry out one named milestone.
 - `milestone-verifier`: Use this to decide pass or fail for one milestone and record evidence.
@@ -86,8 +92,8 @@ Skills are not usually the thing a user invokes directly. They are the reusable 
 
 ### Analysis And Evaluation
 
-- `ansible-repository-analysis`
-- `ansible-modernization-evaluation`
+- `repository-intake-analysis`
+- `repository-policy-evaluation`
 
 ### Planning And Control
 
@@ -100,7 +106,7 @@ Skills are not usually the thing a user invokes directly. They are the reusable 
 
 - `milestone-implementation`
 - `implementation-debugging`
-- `ansible-validation-cookbook`
+- `validation-cookbook`
 - `rollback-recovery`
 
 ### Infrastructure Delivery
@@ -128,13 +134,13 @@ This is the most important practical distinction for users.
 If you only need one rule, use this one:
 
 - start with `automation-task-router` when you are unsure who should own the request
-- go directly to `modernization-orchestrator` when you already know you want full modernization workflow coordination
+- go directly to `modernization-orchestrator` when you already know you want full workflow coordination
 - go directly to a narrow specialist when the request is clearly status-only, history-only, infrastructure-only, or a single known stage
 
 Examples:
 
 - "I need to continue work and I do not know what should run next." -> `automation-task-router`
-- "Coordinate the modernization workflow for this scope from the next safe stage." -> `modernization-orchestrator`
+- "Coordinate the workflow for this scope from the next safe stage." -> `modernization-orchestrator`
 - "What is the current state and blocker?" -> `workflow-state-manager`
 - "Show the commits on this branch that are not on main." -> `github-history-investigator`
 - "Deploy AWX on Podman." -> `infra-builder`
@@ -146,7 +152,7 @@ Use a prompt when you want a guided entrypoint with a clear expected outcome.
 Examples:
 
 - use `orchestrate-modernization` when you want the workflow to coordinate multiple stages
-- use `implement-milestone` when you already know the milestone ID
+- use `implement-milestone` only when the milestone is already `Ready` or has been explicitly routed back to implementation after failed verification
 - use `investigate-history` when you want branch or commit evidence
 - use `check-workflow-status` when you only want status and blockers
 - use `build-infrastructure` when you want a deployment-oriented entrypoint for a host, cluster, or application platform
@@ -173,7 +179,7 @@ If you are already in a chat session with one of the custom agents selected, you
 Examples:
 
 - with `automation-task-router` selected: "I need to resume work but I do not know the active milestone."
-- with `modernization-orchestrator` selected: "Coordinate the modernization workflow for the database role and stop if design approval is missing."
+- with `modernization-orchestrator` selected: "Coordinate the workflow for the database role and stop if design approval is missing."
 - with `repository-analysis` selected: "Analyze the inventories and roles for the Linux baseline scope."
 - with `infra-builder` selected: "Build a two-node Pacemaker cluster and stop to ask me for any environment detail you cannot safely infer."
 
@@ -181,7 +187,7 @@ Examples:
 
 If you do not know which prompt or agent to choose, start with `automation-task-router`. That is the safest generic entrypoint.
 
-`automation-task-router` may delegate to `modernization-orchestrator` when the request is really a multi-stage modernization workflow request rather than a narrow status, history, infrastructure, or single-stage task.
+`automation-task-router` may delegate to `modernization-orchestrator` when the request is really a multi-stage workflow request rather than a narrow status, history, infrastructure, or single-stage task.
 
 ## Recommended User Entry Patterns
 
@@ -231,7 +237,7 @@ Examples:
 - `analyze-repository` or `repository-analysis`
 - `evaluate-modernization` or `modernization-evaluator`
 - `plan-milestones` or `milestone-planner`
-- `implement-milestone` or `milestone-implementer`
+- `implement-milestone` or `milestone-implementer` after design approval, milestone readiness, and acceptance criteria are already established
 - `verify-milestone` or `milestone-verifier`
 - `create-handover` or `session-handover`
 
@@ -344,7 +350,7 @@ You usually do not need to think about skills unless you are extending the packa
 
 These files are the minimum practical setup for a real repository:
 
-- `docs/policies/ansible-best-practices.md`
+- `docs/policies/repository-best-practices.md`
 - `docs/policies/naming-conventions.md`
 - `docs/design/solution-design-document.md`
 - `docs/design/migration-approach.md`
@@ -375,14 +381,14 @@ The handoff trail is recorded in `docs/handover/agents_handoff.md` when actual w
 
 ## Notes About This Repository Itself
 
-This repository is the orchestration package, not the target Ansible repository.
+This repository is the orchestration package, not the target repository.
 
 That means:
 
 - many documents are still framework-level templates
 - policy files still need repository-specific substance in real use
 - you should not treat placeholder milestone content as real work state
-- setup or customization of this package itself does not need to be logged as modernization runtime work
+- setup or customization of this package itself does not need to be logged as workflow runtime work
 - infrastructure-delivery requests may require environment-specific clarification before execution; do not assume hostnames, networks, storage, or access methods are known unless you provide them
 
 ## Recommended First Move
