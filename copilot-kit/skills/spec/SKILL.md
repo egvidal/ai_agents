@@ -21,7 +21,7 @@ Goal: produce `specs/<NNN>-<slug>/spec.md` that a human approves before anything
 2. **Check `specs/` is excluded from git.** Look for `specs/` in `<repo>/.git/info/exclude`. If it is missing, tell the user and ask before adding it. Never edit `.gitignore`.
 3. **Read context, only what the requirement needs:**
    - Repo policies and conventions (`.github/copilot-instructions.md`, anything under `docs/` that states standards).
-   - Any repository map or architecture overview under `docs/`, if one exists.
+   - The architecture map under `docs/architecture/` (produced by `/map-repo`), if one exists: read `overview.md` first, then only the role docs the requirement touches. If none exists and the requirement touches code you do not understand, suggest running `/map-repo` and ask the user before continuing.
    - The existing code the requirement touches (roles, playbooks, vars, inventories, collections).
    - Existing specs under `specs/` that overlap.
 4. **Ask clarifying questions first** (batch them, keep them few and concrete). Wait for the answers before writing the spec. If the requirement is already unambiguous, say so and continue.

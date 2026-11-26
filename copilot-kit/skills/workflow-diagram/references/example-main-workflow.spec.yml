@@ -1,0 +1,20 @@
+# EXAMPLE ONLY - widths are illustrative, not measured. Real widths come from a render.
+# Spec input format for scripts/build_mmd.py. Edge key is 'when' (a bare 'on' is read as true by YAML).
+name: main-workflow
+start: inv_cleanup
+nodes:
+  - {id: inv_cleanup, label: "1. Inv Group Cleanup", type: workflow, width: 150}
+  - {id: healthcheck, label: "2. Healthcheck Workflow", type: workflow, width: 170}
+  - {id: ready, label: "3. Ready to proceed?", type: approval, width: 150}
+  - {id: standalone, label: "4a. Standalone Patch WF", type: workflow, width: 170}
+  - {id: cluster, label: "4b. Launch Cluster Patch WF", type: workflow, width: 190}
+  - {id: reporting, label: "5. Reporting Summary", type: job, width: 150}
+  - {id: xls, label: "6. Reporting XLS", type: job, width: 150}
+edges:
+  - {from: inv_cleanup, to: healthcheck, when: always}
+  - {from: healthcheck, to: ready, when: success}
+  - {from: ready, to: standalone, when: success}
+  - {from: ready, to: cluster, when: success}
+  - {from: standalone, to: reporting, when: always}
+  - {from: cluster, to: reporting, when: always}
+  - {from: reporting, to: xls, when: success}

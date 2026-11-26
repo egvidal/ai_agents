@@ -25,6 +25,7 @@ Goal: complete one task, verify it, report honestly, and stop.
 2. **Gate.** `spec.md` and `tasks.md` must both be `approved`. If not, stop and say so.
 3. **Restate** the task, its acceptance criteria and its planned verification in a few lines.
 4. **Implement** the minimal change. Follow the repo's conventions and policies; read neighboring code first.
+   - If the task is a documentation task, do not write the docs yourself: invoke the `document` skill, passing the scope, the authoritative inputs (what the earlier tasks changed and their verification results, copied as reported) and the audience. Documentation tasks never touch code, and the skill's output summary goes in your report.
 5. **Verify**, in this order, using the verification listed in the task:
    - `ansible-lint` on the changed files, using the repo's existing configuration (do not create or alter one).
    - `ansible-playbook --syntax-check` on the relevant playbook. For a role with no playbook entry point, say that the syntax check could not be run and why; do not invent a playbook.

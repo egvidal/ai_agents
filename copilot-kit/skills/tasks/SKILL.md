@@ -21,8 +21,9 @@ Goal: produce `specs/<NNN>-<slug>/tasks.md` that a human approves before impleme
 2. **Gate on approval.** If `Status` in `spec.md` is not `approved`, stop and say so. Do not plan from a draft.
 3. **Re-read the code the spec touches** to ground the tasks. Mark anything you could not verify as an assumption and surface it to the user instead of building on it.
 4. **Slice vertically and small.** Each task must leave the repo in a working, lintable state, and be doable in one sitting. Prefer one concern per task. If the list grows beyond ~12 tasks, propose splitting the spec instead.
-5. **Write `tasks.md`** with the template below.
-6. **Stop.** Summarize, list assumptions/questions, and tell the user to review. The next command is `/implement`.
+5. **Documentation task.** If the spec changes behavior, variables, procedures or workflows that existing documentation describes (READMEs, `docs/`), add a final task titled `Documentation` that covers the affected acceptance criteria and lists which docs you verified are affected, by reading them. It is executed with `/document`. Do not add it if no existing documentation is affected; if you cannot tell, ask.
+6. **Write `tasks.md`** with the template below.
+7. **Stop.** Summarize, list assumptions/questions, and tell the user to review. The next command is `/implement`.
 
 ## tasks.md template
 
